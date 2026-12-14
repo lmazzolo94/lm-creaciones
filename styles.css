@@ -209,3 +209,19 @@ section { padding: 72px 0; }
 
 .footer { padding: 32px 0 48px; color: var(--muted); font-size: 0.9rem; }
 .footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* Tarjeta del asistente: conversación ilustrada (datos inventados) */
+.chat-shot { display: flex; align-items: flex-end; padding: 18px; background: radial-gradient(circle at 30% 20%, #2a1550, #150a2b 70%); }
+.chat { display: flex; flex-direction: column; gap: 8px; width: 100%; font-size: 0.8rem; line-height: 1.4; }
+.chat .msg { max-width: 82%; padding: 8px 12px; border-radius: 14px; }
+.chat .yo { align-self: flex-end; background: var(--grad); color: #fff; border-bottom-right-radius: 4px; }
+.chat .bot { align-self: flex-start; background: #24123f; border: 1px solid var(--line-strong); color: var(--ink); border-bottom-left-radius: 4px; }
+@media (max-width: 420px) { .chat { font-size: 0.74rem; } .chat .msg:nth-child(-n+2) { display: none; } }
+
+/* Galería de capturas */
+.galeria { border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg-2); color: var(--ink); padding: 18px; width: min(980px, 94vw); max-height: 90vh; }
+.galeria::backdrop { background: rgba(5, 2, 12, 0.8); backdrop-filter: blur(4px); }
+.galeria-fotos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.galeria-fotos img { border-radius: 12px; width: 100%; height: auto; }
+@media (max-width: 640px) { .galeria-fotos { grid-template-columns: 1fr; } }
+.galeria-x { position: sticky; top: 0; float: right; margin: -4px -4px 8px 8px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); font-size: 1rem; cursor: pointer; z-index: 1; }
