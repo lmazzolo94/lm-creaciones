@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · Luz Bianca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#100e0c;--oro:#ebca9a;--oro2:#8a6631;--crema:#f7f3ec;--linea:#e7dfd3;--tinta:#1d1a17;--gris:#6f675e;--ok:#1f9d55;--aviso:#b4561a;--mal:#b42318}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--tinta);background:var(--crema);font-size:15px;line-height:1.4;padding-bottom:84px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+.cinta{background:var(--oro);color:var(--negro);font-size:12px;text-align:center;padding:5px 10px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{background:var(--negro);color:#fff;position:sticky;top:0;z-index:20}
+.top{display:flex;align-items:center;gap:10px;height:58px}
+.top img{height:44px}
+.top b{font-family:Marcellus,serif;font-weight:400;color:var(--oro);font-size:18px;flex:1;line-height:1.1}
+.top b small{display:block;font-family:Outfit;font-size:11px;letter-spacing:2px;color:#cfc4b4;text-transform:uppercase}
+.quien{display:flex;background:#2a251f;border-radius:999px;padding:3px;font-size:12.5px}
+.quien button{padding:5px 10px;border-radius:999px;color:#cfc4b4}
+.quien button.on{background:var(--oro);color:var(--negro);font-weight:600}
+h1{font-family:Marcellus,serif;font-weight:400;font-size:24px;margin:18px 0 4px}
+.sub{color:var(--gris);font-size:13.5px;margin-bottom:14px}
+.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tj{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 13px;text-align:left}
+.tj span{font-size:12.5px;color:var(--gris);display:block}
+.tj b{font-size:24px;font-weight:700;display:block;margin-top:2px}
+.tj.av b{color:var(--aviso)} .tj.no b{color:var(--mal)} .tj.ok b{color:var(--ok)}
+h2{font-size:15px;font-weight:600;margin:20px 0 9px}
+.acciones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.acc{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:13px;text-align:left;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;line-height:1.2}
+.acc i{font-style:normal;font-size:22px;width:40px;height:40px;border-radius:12px;background:var(--crema);display:grid;place-items:center;flex:none}
+.acc small{display:block;font-weight:400;color:var(--gris);font-size:12px;margin-top:2px}
+.acc.bloq{opacity:.45}
+.busca{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--linea);border-radius:999px;padding:0 14px;height:44px;margin-bottom:10px}
+.busca input{flex:1;border:0;outline:0;background:none;font-size:15px;min-width:0}
+.filtros{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin-bottom:10px}
+.filtros button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--linea);background:#fff;font-size:13px}
+.filtros button.on{background:var(--negro);color:#fff;border-color:var(--negro)}
+.fila{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:10px;display:grid;grid-template-columns:56px 1fr;gap:10px;margin-bottom:9px}
+.fila img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#fff;border:1px solid #f0e9df;padding:3px}
+.fila .nom{font-weight:600;font-size:14px;line-height:1.2}
+.fila .cod{font-size:12px;color:var(--gris)}
+.ctrls{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+.precio{display:flex;align-items:center;gap:4px;border:1px solid var(--linea);border-radius:10px;padding:0 10px;height:38px;background:#fcfaf6}
+.precio input{border:0;outline:0;background:none;width:100%;font-weight:700;font-size:15px}
+.precio.bloq{opacity:.6}
+.paso{display:grid;grid-template-columns:36px 44px 36px;height:38px;border:1.5px solid var(--negro);border-radius:10px;align-items:center;text-align:center;font-weight:700}
+.paso button{height:100%;font-size:19px}
+.paso.poco{border-color:var(--aviso);color:var(--aviso)} .paso.cero{border-color:var(--mal);color:var(--mal)}
+.llaves{grid-column:1/-1;display:flex;gap:14px;font-size:13px;color:var(--gris)}
+.llave{display:flex;align-items:center;gap:6px;cursor:pointer}
+.llave input{appearance:none;width:34px;height:20px;border-radius:10px;background:#d8cfc2;position:relative;transition:.2s;cursor:pointer}
+.llave input:after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
+.llave input:checked{background:var(--ok)} .llave input:checked:after{left:16px}
+.pedido{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:12px 13px;margin-bottom:10px}
+.pedido header{all:unset;display:flex;justify-content:space-between;align-items:baseline}
+.pedido b{font-size:15px}
+.estado{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:999px;background:#fff1dc;color:var(--aviso)}
+.estado.ok{background:#e3f5ea;color:var(--ok)} .estado.no{background:#f6e1df;color:var(--mal)}
+.pedido ul{list-style:none;font-size:13.5px;color:#3d3730;margin:7px 0}
+.pedido .bts{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn{height:44px;border-radius:12px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 16px}
+.btn.neg{background:var(--negro);color:#fff} .btn.oro{background:var(--oro);color:var(--negro)} .btn.borde{border:1px solid var(--linea);background:#fff}
+.form label{display:block;font-size:13.5px;font-weight:600;margin-top:12px}
+.form input:not([type=checkbox]):not([type=file]),.form select,.form textarea{display:block;width:100%;margin-top:5px;font-weight:400;font-size:15px;border:1px solid var(--linea);background:#fff;border-radius:12px;padding:11px 12px;outline:0}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foto{margin-top:5px;border:2px dashed #d6ccbd;border-radius:14px;height:150px;display:grid;place-items:center;text-align:center;color:var(--gris);font-weight:500;cursor:pointer;background:#fff;overflow:hidden}
+.foto img{height:100%;width:100%;object-fit:contain}
+.prev{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:6px 12px;margin-top:12px;font-size:13.5px}
+.prev div{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f1ebe2}
+.prev div:last-child{border:0}
+.prev s{color:var(--gris)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--linea);display:grid;grid-template-columns:repeat(4,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{padding:9px 0 10px;font-size:11.5px;color:var(--gris);display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav.tabs button i{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.7}
+nav.tabs button.on{color:var(--tinta);font-weight:600}
+nav.tabs button.on i{filter:none;opacity:1}
+nav.tabs .globo{position:absolute;top:5px;left:calc(50% + 6px);background:var(--mal);color:#fff;font-size:10.5px;font-weight:700;border-radius:9px;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px}
+.toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-size:13.5px;z-index:70;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.si{opacity:1;transform:translate(-50%,0)}
+.nota{background:#fff8ea;border:1px dashed #d9b97f;border-radius:12px;padding:10px 12px;font-size:12.5px;color:#6c5428;margin-top:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="cinta">Muestra de prueba · los cambios se ven en la tienda</div>
+<header><div class="wrap top"><img src="logo.png" alt=""><b>Panel del local<small>Luz Bianca</small></b>
+ <div class="quien" role="group" aria-label="Quién usa el panel"><button data-q="dueno" class="on">Dueño</button><button data-q="empleado">Empleado</button></div></div></header>
+
+<main class="wrap">
+ <section id="v-inicio">
+  <h1 id="hola">Hola 👋</h1><p class="sub" id="fecha"></p>
+  <div class="tarjetas">
+   <button class="tj" onclick="ir('pedidos')"><span>Pedidos nuevos</span><b id="kNuevos"></b></button>
+   <button class="tj ok" onclick="ir('pedidos')"><span>Vendido hoy</span><b id="kHoy"></b></button>
+   <button class="tj av" onclick="ir('productos','poco')"><span>Poco stock</span><b id="kPoco"></b></button>
+   <button class="tj no" onclick="ir('productos','cero')"><span>Sin stock</span><b id="kCero"></b></button>
+  </div>
+  <h2>¿Qué querés hacer?</h2>
+  <div class="acciones">
+   <button class="acc" onclick="ir('cargar')"><i>📷</i><span>Cargar producto<small>Con foto del celular</small></span></button>
+   <button class="acc" onclick="ir('productos')"><i>📦</i><span>Actualizar stock<small>Con + y −</small></span></button>
+   <button class="acc soloDueno" onclick="ir('productos')"><i>🏷️</i><span>Cambiar precios<small>Tocás y escribís</small></span></button>
+   <button class="acc soloDueno" onclick="ir('aumento')"><i>📈</i><span>Aumento por %<small>Todo o por categoría</small></span></button>
+   <button class="acc" onclick="ir('productos','nuevo')"><i>✨</i><span>Novedades<small>Qué sale en portada</small></span></button>
+   <button class="acc" onclick="ir('pedidos')"><i>🧾</i><span>Pedidos<small>Confirmar y descontar</small></span></button>
+  </div>
+  <p class="nota">Probá: cambiá un precio o el stock acá y abrí la tienda de la muestra. El cambio ya está.</p>
+ </section>
+
+ <section id="v-productos" hidden>
+  <h1>Productos</h1><p class="sub">Los cambios se guardan solos y se ven en la web.</p>
+  <label class="busca"><span>🔎</span><input id="pq" type="search" placeholder="Buscar por nombre o código"></label>
+  <div class="filtros" id="pf"></div>
+  <div id="plista"></div>
+ </section>
+
+ <section id="v-aumento" hidden>
+  <h1>Aumento por porcentaje</h1><p class="sub">Sube los precios de una vez y redondea a la centena.</p>
+  <div class="form">
+   <div class="dos"><label>Categoría<select id="aCat"></select></label><label>Aumento %<input id="aPct" type="number" inputmode="decimal" value="8"></label></div>
+   <div class="prev" id="aPrev"></div>
+   <button class="btn neg" style="width:100%;margin-top:14px" onclick="aplicarAumento()">Aplicar aumento</button>
+   <button class="btn borde" style="width:100%;margin-top:8px" onclick="ir('inicio')">Cancelar</button>
+  </div>
+ </section>
+
+ <section id="v-pedidos" hidden>
+  <h1>Pedidos</h1><p class="sub">Los que llegan por WhatsApp desde la web. Al confirmar, el stock se descuenta solo.</p>
+  <div id="pedlista"></div>
+ </section>
+
+ <section id="v-cargar" hidden>
+  <h1>Cargar producto</h1><p class="sub">Sacale una foto y completá lo básico. Queda publicado al toque.</p>
+  <div class="form">
+   <label>Foto<div class="foto" id="fotoBox" onclick="$('#fotoIn').click()">📷<br>Sacar foto o elegir de la galería</div></label>
+   <input id="fotoIn" type="file" accept="image/*" capture="environment" hidden>
+   <label>Nombre<input id="cNom" placeholder="Ej: Termo acero 1 L"></label>
+   <div class="dos"><label>Precio<input id="cPre" type="number" inputmode="numeric" placeholder="0"></label><label>Stock<input id="cSto" type="number" inputmode="numeric" value="1"></label></div>
+   <label>Categoría<select id="cCat"></select></label>
+   <label>Descripción (opcional)<textarea id="cDes" rows="2" placeholder="Medidas, material, colores…"></textarea></label>
+   <label class="llave" style="margin-top:12px;font-weight:500"><input type="checkbox" id="cNue" checked> Mostrar en Novedades</label>
+   <button class="btn neg" style="width:100%;margin-top:16px" onclick="publicar()">Publicar</button>
+  </div>
+ </section>
+</main>
+
+<nav class="tabs">
+ <button data-t="inicio" class="on"><i>🏠</i>Inicio</button>
+ <button data-t="productos"><i>📦</i>Productos</button>
+ <button data-t="pedidos"><i>🧾</i>Pedidos<span class="globo" id="gPed" hidden></span></button>
+ <button data-t="cargar"><i>📷</i>Cargar</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATOS={"prods": [{"cod": "10824", "n": "Set de ollas Fary granito", "d": "Juego completo de ollas y sartén con antiadherente efecto granito y mangos soft touch. Tapas de vidrio con salida de vapor.", "s": 6, "p": 89000, "cat": "Cocina", "f": ["fotos/10824-0.jpg"], "nuevo": false}, {"cod": "10441", "n": "Cacerola 24 cm Fary Home", "d": "Cacerola antiadherente de 24 cm con tapa de vidrio. Ideal para guisos, salsas y pastas.", "s": 9, "p": 31200, "cat": "Cocina", "f": ["fotos/10441-0.jpg"], "nuevo": false}, {"cod": "10259", "n": "Especiero giratorio con 12 frascos", "d": "Base giratoria de acero con 12 frascos de vidrio. Ordena todos los condimentos en poco espacio.", "s": 2, "p": 29000, "cat": "Cocina", "f": ["fotos/10259-0.jpg", "fotos/10259-1.jpg", "fotos/10259-2.jpg"], "nuevo": false}, {"cod": "10591", "n": "Copas de vino labradas x 6", "d": "Set de 6 copas de vidrio con diseño labrado. Para la mesa de todos los días o para regalar.", "s": 12, "p": 22000, "cat": "Cocina", "f": ["fotos/10591-0.jpg"], "nuevo": false}, {"cod": "10755", "n": "Bowls de acero inoxidable x 3", "d": "Tres bowls de acero de 14, 16 y 18 cm, apilables. Para preparar, mezclar o servir.", "s": 8, "p": 19900, "cat": "Cocina", "f": ["fotos/10755-0.jpg"], "nuevo": false}, {"cod": "10820", "n": "Termo autocebante 2 en 1 · 750 ml", "d": "Termo y mate en uno: cebás directo sin pava. Varios colores.", "s": 15, "p": 23900, "cat": "Mates y termos", "f": ["fotos/10820-0.jpg"], "nuevo": false}, {"cod": "10825", "n": "Set termo 1,2 L + mate con bombilla", "d": "Termo de 1,2 litros con mate y bombilla de regalo. Varios colores.", "s": 10, "p": 28000, "cat": "Mates y termos", "f": ["fotos/10825-0.jpg"], "nuevo": false}, {"cod": "10891", "n": "Vaso Quencher diseño capibara", "d": "Vaso térmico con manija, tapa y sorbete, con el capibara de moda.", "s": 3, "p": 21200, "cat": "Mates y termos", "f": ["fotos/10891-0.jpg"], "nuevo": true}, {"cod": "10498", "n": "Mate imperial Marwal", "d": "Mate imperial con virola de acero y forrado. Un clásico para regalar.", "s": 7, "p": 16200, "cat": "Mates y termos", "f": ["fotos/10498-0.jpg"], "nuevo": false}, {"cod": "10894", "n": "Bolso matero", "d": "Bolso con compartimentos para termo, mate, yerbera y azucarera.", "s": 5, "p": 19000, "cat": "Mates y termos", "f": ["fotos/10894-0.jpg"], "nuevo": true}, {"cod": "10782", "n": "Licuadora 1,5 L Kanji Home", "d": "Licuadora con jarra de 1,5 litros. Para licuados, salsas y batidos.", "s": 4, "p": 63000, "cat": "Pequeños electro", "f": ["fotos/10782-0.jpg"], "nuevo": false}, {"cod": "10708", "n": "Horno eléctrico 40 L Kanji", "d": "Horno eléctrico de 40 litros con timer y control de temperatura. Una solución para cocinas chicas.", "s": 2, "p": 144000, "cat": "Pequeños electro", "f": ["fotos/10708-0.jpg"], "nuevo": false}, {"cod": "10763", "n": "Pava eléctrica de vidrio Kanji Home", "d": "Pava eléctrica con cuerpo de vidrio y luz interior. Corte automático al hervir.", "s": 6, "p": 31500, "cat": "Pequeños electro", "f": ["fotos/10763-0.jpg"], "nuevo": false}, {"cod": "10584", "n": "Picadora eléctrica Oryx", "d": "Picadora con bowl de vidrio y cuchillas de acero. Pica verduras, carne y frutos secos en segundos.", "s": 5, "p": 44900, "cat": "Pequeños electro", "f": ["fotos/10584-0.jpg", "fotos/10584-1.jpg", "fotos/10584-2.jpg"], "nuevo": false}, {"cod": "10135", "n": "Sandwichera antiadherente", "d": "Tostados parejos y sin que se peguen. Placas antiadherentes y luz de listo.", "s": 0, "p": 26900, "cat": "Pequeños electro", "f": ["fotos/10135-0.jpg"], "nuevo": false}, {"cod": "10354", "n": "Auriculares inalámbricos P47", "d": "Auriculares vincha con bluetooth. Plegables, en varios colores.", "s": 20, "p": 8800, "cat": "Tecnología y celulares", "f": ["fotos/10354-0.jpg"], "nuevo": false}, {"cod": "10030", "n": "Alargue hexagonal 4 enchufes + 4 USB", "d": "Zapatilla compacta con 4 tomas y 4 puertos USB para cargar el celular.", "s": 9, "p": 14000, "cat": "Tecnología y celulares", "f": ["fotos/10030-0.jpg"], "nuevo": false}, {"cod": "10850", "n": "Cargador portátil Lambo Tech 6800 mAh", "d": "Batería externa para llevar en la mochila: una carga completa para la mayoría de los celulares.", "s": 8, "p": 22100, "cat": "Tecnología y celulares", "f": ["fotos/10850-0.jpg"], "nuevo": false}, {"cod": "10726", "n": "Aro de luz LED con trípode", "d": "Aro de luz RGB con trípode y soporte para celular. Para videos, fotos y clases online.", "s": 4, "p": 19600, "cat": "Tecnología y celulares", "f": ["fotos/10726-0.jpg"], "nuevo": false}, {"cod": "10853", "n": "Cargador de auto Treqa 85 W", "d": "Cargador doble para el auto con carga rápida.", "s": 11, "p": 14350, "cat": "Tecnología y celulares", "f": ["fotos/10853-0.jpg"], "nuevo": false}, {"cod": "10105", "n": "Mopa centrífuga con balde y repuesto", "d": "Balde con escurridor centrífugo: limpiás sin tocar el trapo. Incluye 2 paños.", "s": 7, "p": 19900, "cat": "Hogar y limpieza", "f": ["fotos/10105-0.jpg"], "nuevo": false}, {"cod": "10028", "n": "Mopa plana con balde y repuesto", "d": "Mopa plana de microfibra con balde que lava y escurre. Ideal para pisos y cerámicos.", "s": 5, "p": 22000, "cat": "Hogar y limpieza", "f": ["fotos/10028-0.jpg", "fotos/10028-1.jpg"], "nuevo": false}, {"cod": "10786", "n": "Tendedero carrusel para ropa", "d": "Colgador con broches para medias y ropa chica. Se cuelga en cualquier barral.", "s": 14, "p": 8300, "cat": "Hogar y limpieza", "f": ["fotos/10786-0.jpg"], "nuevo": false}, {"cod": "10582", "n": "Organizador de baño 5 piezas", "d": "Estantes adhesivos de metal para el baño, sin agujerear.", "s": 3, "p": 28700, "cat": "Hogar y limpieza", "f": ["fotos/10582-0.jpg"], "nuevo": false}, {"cod": "10116", "n": "Limpia vidrios imantado", "d": "Limpiá los dos lados del vidrio a la vez. Ideal para ventanas altas.", "s": 6, "p": 11200, "cat": "Hogar y limpieza", "f": ["fotos/10116-0.jpg"], "nuevo": false}, {"cod": "10727", "n": "Lámpara proyector galaxia", "d": "Velador que proyecta estrellas en el techo. Colores surtidos.", "s": 9, "p": 11500, "cat": "Iluminación", "f": ["fotos/10727-0.jpg"], "nuevo": false}, {"cod": "10885", "n": "Lámpara capibara", "d": "Lámpara de mesa con forma de capibara. Para la mesa de luz o el escritorio.", "s": 10, "p": 9900, "cat": "Iluminación", "f": ["fotos/10885-0.jpg"], "nuevo": true}, {"cod": "10817", "n": "Guirnalda de luces solar LED", "d": "Guirnalda con panel solar: se carga de día y prende sola de noche. Para patio y balcón.", "s": 4, "p": 35000, "cat": "Iluminación", "f": ["fotos/10817-0.jpg"], "nuevo": false}, {"cod": "10670", "n": "Luz de emergencia 45 LED", "d": "Se enciende sola cuando se corta la luz. Recargable.", "s": 12, "p": 13500, "cat": "Iluminación", "f": ["fotos/10670-0.jpg", "fotos/10670-1.jpg"], "nuevo": false}, {"cod": "10149", "n": "Velador infantil luna y astronauta", "d": "Velador de luz cálida con un astronauta sobre la luna. Para la pieza de los chicos.", "s": 6, "p": 9300, "cat": "Iluminación", "f": ["fotos/10149-0.jpg"], "nuevo": false}, {"cod": "10373", "n": "Planchita de pelo 2 en 1", "d": "Alisa y ondula. Incluye guante térmico y bolsito.", "s": 5, "p": 34200, "cat": "Belleza", "f": ["fotos/10373-0.jpg"], "nuevo": false}, {"cod": "10737", "n": "Secador de pelo Kanji", "d": "Secador compacto y plegable, ideal para viajar.", "s": 7, "p": 17200, "cat": "Belleza", "f": ["fotos/10737-0.jpg"], "nuevo": false}, {"cod": "10687", "n": "Buclera triple Suono", "d": "Buclera de tres barriles para ondas marcadas en minutos.", "s": 3, "p": 31000, "cat": "Belleza", "f": ["fotos/10687-0.jpg"], "nuevo": false}, {"cod": "10808", "n": "Masajeador facial ultrasónico USB", "d": "Masajeador facial recargable por USB para la rutina de cuidado.", "s": 4, "p": 23000, "cat": "Belleza", "f": ["fotos/10808-0.jpg"], "nuevo": false}, {"cod": "10348", "n": "Neceser con compartimentos", "d": "Neceser amplio con divisiones para maquillaje y cosméticos.", "s": 8, "p": 10300, "cat": "Belleza", "f": ["fotos/10348-0.jpg"], "nuevo": false}, {"cod": "10696", "n": "Humidificador astronauta", "d": "Humidificador con luz en forma de astronauta. Admite esencias.", "s": 6, "p": 16800, "cat": "Deco y aromas", "f": ["fotos/10696-0.jpg"], "nuevo": false}, {"cod": "10666", "n": "Difusor Iluminarte 125 ml", "d": "Difusor de varillas para perfumar el ambiente. Varias fragancias.", "s": 18, "p": 5600, "cat": "Deco y aromas", "f": ["fotos/10666-0.jpg"], "nuevo": false}, {"cod": "10221", "n": "Sahumerios Aromanza tibetanos", "d": "Sahumerios tibetanos Aromanza. Varios aromas.", "s": 40, "p": 3100, "cat": "Deco y aromas", "f": ["fotos/10221-0.jpg"], "nuevo": false}, {"cod": "10903", "n": "Florero de vidrio gaseado", "d": "Florero de vidrio texturado gris humo. Queda bien con o sin flores.", "s": 3, "p": 17700, "cat": "Deco y aromas", "f": ["fotos/10903-0.jpg"], "nuevo": true}, {"cod": "10176", "n": "Reloj de pared 40 cm engranajes", "d": "Reloj de pared de 40 cm con engranajes y números romanos.", "s": 2, "p": 39000, "cat": "Deco y aromas", "f": ["fotos/10176-0.jpg"], "nuevo": false}, {"cod": "10657", "n": "Dron D9 Pro", "d": "Dron plegable con cámara y control remoto. Ideal para empezar.", "s": 3, "p": 33600, "cat": "Escolar y juguetes", "f": ["fotos/10657-0.jpg"], "nuevo": false}, {"cod": "10790", "n": "Guitarra eléctrica de juguete", "d": "Guitarra con luces y sonidos para los más chicos.", "s": 5, "p": 27500, "cat": "Escolar y juguetes", "f": ["fotos/10790-0.jpg"], "nuevo": false}, {"cod": "10932", "n": "Lanzador de autos con 2 autos", "d": "Pista lanzadora con dos autitos incluidos.", "s": 6, "p": 17000, "cat": "Escolar y juguetes", "f": ["fotos/10932-0.jpg"], "nuevo": true}, {"cod": "10599", "n": "Marcadores doble punta x 48", "d": "Set de 48 marcadores con punta fina y punta gruesa, en estuche.", "s": 9, "p": 24000, "cat": "Escolar y juguetes", "f": ["fotos/10599-0.jpg"], "nuevo": false}, {"cod": "10791", "n": "Pop it electrónico", "d": "El pop it con juego de luces y velocidad. Varios modelos.", "s": 0, "p": 9300, "cat": "Escolar y juguetes", "f": ["fotos/10791-0.jpg"], "nuevo": false}, {"cod": "10889", "n": "Taladro percutor a batería Omaha", "d": "Taladro percutor inalámbrico con batería y maletín.", "s": 3, "p": 59000, "cat": "Herramientas y auto", "f": ["fotos/10889-0.jpg"], "nuevo": true}, {"cod": "10677", "n": "Kit de llaves de tubo 82 piezas", "d": "Maletín con 82 piezas: tubos, llaves combinadas y criquet.", "s": 2, "p": 65000, "cat": "Herramientas y auto", "f": ["fotos/10677-0.jpg"], "nuevo": false}, {"cod": "10157", "n": "Compresor de aire digital", "d": "Inflador portátil con pantalla digital. Para autos, bicis y pelotas.", "s": 5, "p": 30900, "cat": "Herramientas y auto", "f": ["fotos/10157-0.jpg"], "nuevo": false}, {"cod": "10745", "n": "Set destornillador 23 piezas", "d": "Destornillador con 22 puntas intercambiables en estuche.", "s": 10, "p": 11200, "cat": "Herramientas y auto", "f": ["fotos/10745-0.jpg"], "nuevo": false}, {"cod": "10608", "n": "Tester digital", "d": "Multímetro digital para medir tensión, corriente y continuidad.", "s": 6, "p": 14400, "cat": "Herramientas y auto", "f": ["fotos/10608-0.jpg"], "nuevo": false}, {"cod": "10831", "n": "Pileta de lona 1000 litros Mor", "d": "Pileta de lona de 1000 litros, fácil de armar. Medidas en la foto.", "s": 4, "p": 59000, "cat": "Verano y aire libre", "f": ["fotos/10831-0.jpg"], "nuevo": false}, {"cod": "10629", "n": "Hamaca paraguaya 2 plazas", "d": "Hamaca de tela rayada para dos personas. Colores surtidos.", "s": 5, "p": 31900, "cat": "Verano y aire libre", "f": ["fotos/10629-0.jpg", "fotos/10629-1.jpg"], "nuevo": false}, {"cod": "10810", "n": "Ventilador 3 en 1 Kanji 18\"", "d": "Se usa de pie, de mesa o de pared. Paletas de 18 pulgadas.", "s": 6, "p": 49000, "cat": "Verano y aire libre", "f": ["fotos/10810-0.jpg"], "nuevo": false}, {"cod": "10768", "n": "Turbo 20\" Magiclick", "d": "Ventilador turbo de piso de 20 pulgadas, potente y silencioso.", "s": 2, "p": 46000, "cat": "Verano y aire libre", "f": ["fotos/10768-0.jpg"], "nuevo": false}, {"cod": "10797", "n": "Estaca solar LED", "d": "Luz solar para clavar en el jardín. Se prende sola al anochecer.", "s": 25, "p": 7200, "cat": "Verano y aire libre", "f": ["fotos/10797-0.jpg"], "nuevo": false}, {"cod": "10918", "n": "Bandolera de mujer celeste", "d": "Bandolera chica con correa regulable.", "s": 4, "p": 11200, "cat": "Bolsos y accesorios", "f": ["fotos/10918-0.jpg", "fotos/10918-1.jpg", "fotos/10918-2.jpg"], "nuevo": true}, {"cod": "10917", "n": "Bolso de mujer blanco", "d": "Bolso de mano con correa larga desmontable.", "s": 3, "p": 24000, "cat": "Bolsos y accesorios", "f": ["fotos/10917-0.jpg", "fotos/10917-1.jpg"], "nuevo": true}, {"cod": "10914", "n": "Billetera de mujer", "d": "Billetera con tarjeteros y monedero. Varios colores.", "s": 9, "p": 11800, "cat": "Bolsos y accesorios", "f": ["fotos/10914-0.jpg", "fotos/10914-1.jpg"], "nuevo": true}, {"cod": "10896", "n": "Mochila escolar unicornio", "d": "Mochila escolar con diseño de unicornio y arcoíris.", "s": 5, "p": 29900, "cat": "Bolsos y accesorios", "f": ["fotos/10896-0.jpg", "fotos/10896-1.jpg"], "nuevo": true}, {"cod": "10913", "n": "Cartera", "d": "Cartera de mano con varios compartimentos.", "s": 4, "p": 20000, "cat": "Bolsos y accesorios", "f": ["fotos/10913-0.jpg", "fotos/10913-1.jpg"], "nuevo": true}], "cats": [{"n": "Cocina", "i": "🍳", "total": 131, "foto": "fotos/10824-0.jpg"}, {"n": "Mates y termos", "i": "🧉", "total": 31, "foto": "fotos/10820-0.jpg"}, {"n": "Pequeños electro", "i": "🔌", "total": 25, "foto": "fotos/10782-0.jpg"}, {"n": "Hogar y limpieza", "i": "🧽", "total": 38, "foto": "fotos/10105-0.jpg"}, {"n": "Tecnología y celulares", "i": "🎧", "total": 86, "foto": "fotos/10354-0.jpg"}, {"n": "Iluminación", "i": "💡", "total": 25, "foto": "fotos/10727-0.jpg"}, {"n": "Belleza", "i": "💇", "total": 24, "foto": "fotos/10373-0.jpg"}, {"n": "Deco y aromas", "i": "🕯️", "total": 21, "foto": "fotos/10696-0.jpg"}, {"n": "Verano y aire libre", "i": "☀️", "total": 14, "foto": "fotos/10831-0.jpg"}, {"n": "Herramientas y auto", "i": "🛠️", "total": 35, "foto": "fotos/10889-0.jpg"}, {"n": "Escolar y juguetes", "i": "🧸", "total": 19, "foto": "fotos/10657-0.jpg"}, {"n": "Bolsos y accesorios", "i": "👜", "total": 11, "foto": "fotos/10918-0.jpg"}]};
+const $ = s => document.querySelector(s);
+const plata = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+const sinAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// cambios compartidos con la tienda (misma clave que index.html)
+let cam = JSON.parse(localStorage.getItem('lb_panel') || '{"prod":{},"nuevos":[]}');
+const base = DATOS.prods;
+function lista() { return [...cam.nuevos, ...base].map(p => ({...p, ...(cam.prod[p.cod] || {})})); }
+function guardar(msg) { localStorage.setItem('lb_panel', JSON.stringify(cam)); if (msg) toast(msg); }
+function set(cod, k, v) { (cam.prod[cod] = cam.prod[cod] || {})[k] = v; guardar('Guardado ✓ · ya se ve en la web'); kpis(); }
+let quien = 'dueno', filtro = 'todos';
+
+const PEDIDOS_DEMO = [
+ {id: 0, cliente: 'Carla', hora: '09:20', entrega: 'Retiro en el local', items: [['10820', 1], ['10221', 3]], est: 'ok'},
+ {id: 1, cliente: 'Laura', hora: '10:42', entrega: 'Retiro en el local', items: [['10441', 2], ['10825', 1], ['10727', 1]]},
+ {id: 2, cliente: 'Marcelo', hora: '11:15', entrega: 'Envío a domicilio', items: [['10810', 1]]},
+ {id: 3, cliente: 'Sofía', hora: '12:03', entrega: 'Retiro en el local', items: [['10891', 1], ['10666', 2]]},
+];
+let ped = JSON.parse(localStorage.getItem('lb_panel_ped') || 'null') || PEDIDOS_DEMO.map(p => ({est: 'nuevo', ...p}));
+const porCod = () => Object.fromEntries(lista().map(p => [p.cod, p]));
+const totalPed = p => { const m = porCod(); return p.items.reduce((t, [c, n]) => t + n * m[c].p, 0); };
+
+function kpis() {
+  const l = lista();
+  $('#kNuevos').textContent = ped.filter(p => p.est === 'nuevo').length;
+  $('#kHoy').textContent = plata(ped.filter(p => p.est === 'ok').reduce((t, p) => t + totalPed(p), 0));
+  $('#kPoco').textContent = l.filter(p => p.s > 0 && p.s <= 3).length;
+  $('#kCero').textContent = l.filter(p => p.s <= 0).length;
+  const n = ped.filter(p => p.est === 'nuevo').length; $('#gPed').hidden = !n; $('#gPed').textContent = n;
+}
+
+function ir(v, f) {
+  if (v === 'aumento' && quien !== 'dueno') return toast('🔒 Solo el dueño puede aumentar precios');
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 'v-' + v);
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === v));
+  if (f) filtro = f;
+  if (v === 'productos') dibujarProductos();
+  if (v === 'pedidos') dibujarPedidos();
+  if (v === 'aumento') previaAumento();
+  scrollTo({top: 0});
+}
+document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => ir(b.dataset.t, b.dataset.t === 'productos' ? 'todos' : null));
+
+/* productos */
+const FILTROS = [['todos', 'Todos'], ['poco', '⚠️ Poco stock'], ['cero', 'Sin stock'], ['nuevo', '✨ Novedades'], ...DATOS.cats.map(c => [c.n, c.i + ' ' + c.n])];
+function dibujarProductos() {
+  $('#pf').innerHTML = FILTROS.map(([k, t]) => `<button data-f="${k}" class="${k === filtro ? 'on' : ''}">${t}</button>`).join('');
+  const q = sinAcento($('#pq').value.trim());
+  let l = lista();
+  if (filtro === 'poco') l = l.filter(p => p.s > 0 && p.s <= 3);
+  else if (filtro === 'cero') l = l.filter(p => p.s <= 0);
+  else if (filtro === 'nuevo') l = l.filter(p => p.nuevo);
+  else if (filtro !== 'todos') l = l.filter(p => p.cat === filtro);
+  if (q) l = l.filter(p => sinAcento(p.n + ' ' + p.cod).includes(q));
+  const bloq = quien !== 'dueno';
+  $('#plista').innerHTML = l.map(p => `<div class="fila" data-cod="${p.cod}"><img src="${p.f[0]}" alt=""><div><div class="nom">${esc(p.n)}</div><div class="cod">Cód. ${p.cod} · ${p.cat}</div></div>
+    <div class="ctrls"><label class="precio ${bloq ? 'bloq' : ''}">${bloq ? '🔒' : '$'}<input type="number" inputmode="numeric" value="${p.p}" ${bloq ? 'disabled' : ''} onchange="set('${p.cod}','p',+this.value)" aria-label="Precio"></label>
+    <div class="paso ${p.s <= 0 ? 'cero' : p.s <= 3 ? 'poco' : ''}"><button onclick="stock('${p.cod}',-1)" aria-label="Restar">−</button><span>${p.s}</span><button onclick="stock('${p.cod}',1)" aria-label="Sumar">+</button></div></div>
+    <div class="llaves"><label class="llave"><input type="checkbox" ${p.nuevo ? 'checked' : ''} onchange="set('${p.cod}','nuevo',this.checked)"> Novedad</label>
+    <label class="llave"><input type="checkbox" ${p.oculto ? '' : 'checked'} onchange="set('${p.cod}','oculto',!this.checked)"> Visible en la web</label></div></div>`).join('')
+    || '<p class="sub" style="text-align:center;padding:30px 0">No hay productos con ese filtro.</p>';
+}
+$('#pf').onclick = e => { const b = e.target.closest('button'); if (b) { filtro = b.dataset.f; dibujarProductos(); } };
+$('#pq').oninput = dibujarProductos;
+function stock(cod, d) {
+  const p = porCod()[cod], s = Math.max(0, p.s + d); set(cod, 's', s);
+  const f = document.querySelector(`.fila[data-cod="${cod}"] .paso`);
+  f.querySelector('span').textContent = s; f.className = 'paso ' + (s <= 0 ? 'cero' : s <= 3 ? 'poco' : '');
+}
+
+/* aumento */
+function previaAumento() {
+  if (!$('#aCat').options.length) $('#aCat').innerHTML = '<option value="">Todo el catálogo</option>' + DATOS.cats.map(c => `<option>${c.n}</option>`).join('');
+  const c = $('#aCat').value, pct = +$('#aPct').value || 0;
+  const l = lista().filter(p => !c || p.cat === c);
+  $('#aPrev').innerHTML = `<div><b>${l.length} productos</b><span>+${pct}%</span></div>` + l.slice(0, 4).map(p => `<div><span>${esc(p.n)}</span><span><s>${plata(p.p)}</s> → <b>${plata(nuevoPrecio(p.p, pct))}</b></span></div>`).join('') + (l.length > 4 ? `<div><span style="color:var(--gris)">y ${l.length - 4} más…</span></div>` : '');
+}
+const nuevoPrecio = (p, pct) => Math.round(p * (1 + pct / 100) / 100) * 100;
+$('#aCat').onchange = previaAumento; $('#aPct').oninput = previaAumento;
+function aplicarAumento() {
+  const c = $('#aCat').value, pct = +$('#aPct').value || 0, l = lista().filter(p => !c || p.cat === c);
+  l.forEach(p => (cam.prod[p.cod] = cam.prod[p.cod] || {}).p = nuevoPrecio(p.p, pct));
+  guardar(`✓ ${l.length} precios actualizados`); ir('inicio');
+}
+
+/* pedidos */
+function dibujarPedidos() {
+  const m = porCod();
+  $('#pedlista').innerHTML = ped.map(p => `<div class="pedido"><header><b>${p.cliente} · ${p.hora}</b><span class="estado ${p.est === 'ok' ? 'ok' : p.est === 'no' ? 'no' : ''}">${p.est === 'ok' ? 'Confirmado' : p.est === 'no' ? 'Cancelado' : 'Nuevo'}</span></header>
+    <ul>${p.items.map(([c, n]) => `<li>${n} × ${esc(m[c].n)} <span style="color:var(--gris)">(${m[c].s} en stock)</span></li>`).join('')}</ul>
+    <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:9px"><span>${p.entrega}</span><b>${plata(totalPed(p))}</b></div>
+    ${p.est === 'nuevo' ? `<div class="bts"><button class="btn neg" onclick="confirmar(${p.id})">✓ Confirmar pedido</button><button class="btn borde" onclick="cancelar(${p.id})">Cancelar</button></div>` : ''}</div>`).join('');
+}
+function guardarPed() { localStorage.setItem('lb_panel_ped', JSON.stringify(ped)); kpis(); dibujarPedidos(); }
+function confirmar(id) {
+  const p = ped.find(x => x.id === id), m = porCod();
+  p.items.forEach(([c, n]) => (cam.prod[c] = cam.prod[c] || {}).s = Math.max(0, m[c].s - n));
+  p.est = 'ok'; guardar('✓ Pedido confirmado · stock descontado'); guardarPed();
+}
+function cancelar(id) { ped.find(x => x.id === id).est = 'no'; guardarPed(); toast('Pedido cancelado'); }
+
+/* cargar */
+let fotoNueva = null;
+$('#fotoIn').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image(); img.onload = () => {
+    const c = document.createElement('canvas'), k = Math.min(1, 480 / Math.max(img.width, img.height));
+    c.width = img.width * k; c.height = img.height * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    fotoNueva = c.toDataURL('image/jpeg', .8); $('#fotoBox').innerHTML = `<img src="${fotoNueva}" alt="">`;
+  }; img.src = URL.createObjectURL(f);
+};
+function publicar() {
+  const n = $('#cNom').value.trim(), p = +$('#cPre').value;
+  if (!n || !p) return toast('Falta el nombre o el precio');
+  const cod = String(20000 + cam.nuevos.length + 1);
+  cam.nuevos.unshift({cod, n, p, s: +$('#cSto').value || 0, cat: $('#cCat').value, d: $('#cDes').value.trim() || n, f: [fotoNueva || 'logo.png'], nuevo: $('#cNue').checked});
+  guardar('✓ Publicado en la web'); fotoNueva = null;
+  ['#cNom', '#cPre', '#cDes'].forEach(s => $(s).value = ''); $('#fotoBox').innerHTML = '📷<br>Sacar foto o elegir de la galería';
+  kpis(); ir('productos', 'nuevo');
+}
+
+/* quién usa */
+document.querySelectorAll('.quien button').forEach(b => b.onclick = () => {
+  quien = b.dataset.q; document.querySelectorAll('.quien button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.soloDueno').forEach(x => x.classList.toggle('bloq', quien !== 'dueno'));
+  $('#hola').textContent = quien === 'dueno' ? 'Hola 👋' : 'Hola, equipo 👋';
+  toast(quien === 'dueno' ? 'Dueño: puede todo' : 'Empleado: stock, pedidos y carga. Sin precios');
+  if (!$('#v-productos').hidden) dibujarProductos();
+});
+let tt; function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('si'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('si'), 1900); }
+
+$('#cCat').innerHTML = DATOS.cats.map(c => `<option>${c.n}</option>`).join('');
+$('#fecha').textContent = new Date().toLocaleDateString('es-AR', {weekday: 'long', day: 'numeric', month: 'long'});
+kpis();
+// atajos para capturas: #cap=productos | aumento | pedidos | cargar | reset
+(function () {
+  const m = location.hash.match(/^#cap=(\w+)$/); if (!m) return;
+  cam = {prod: {}, nuevos: []}; ped = PEDIDOS_DEMO.map(p => ({est: 'nuevo', ...p})); kpis();
+  if (m[1] !== 'inicio') ir(m[1]);
+  if (m[1] === 'cargar') { $('#fotoBox').innerHTML = '<img src="fotos/10820-0.jpg" alt="">'; $('#cNom').value = 'Termo autocebante 1 L'; $('#cPre').value = 26500; $('#cSto').value = 12; $('#cCat').value = 'Mates y termos'; }
+  document.querySelectorAll('img').forEach(i => i.loading = 'eager');
+})();
+</script>
+</body>
+</html>

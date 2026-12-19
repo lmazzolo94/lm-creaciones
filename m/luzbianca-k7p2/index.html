@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luz Bianca · Bazar y Electro</title>
+<meta name="description" content="Bazar, cocina, electro, mates, iluminación y regalos. Armá tu pedido y mandalo por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#100e0c;--negro2:#1c1915;--oro:#ebca9a;--oro2:#8a6631;--crema:#f7f3ec;--linea:#e7dfd3;--tinta:#1d1a17;--gris:#6f675e;--wa:#1f9d55;--aviso:#b4561a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--tinta);background:var(--crema);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.serif{font-family:Marcellus,serif;font-weight:400}
+
+/* cinta de muestra */
+.cinta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--oro);color:var(--negro);font-size:12px;text-align:center;padding:5px 10px;font-weight:500}
+
+/* encabezado */
+header{position:sticky;top:0;z-index:30;background:var(--negro);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.top{display:flex;align-items:center;gap:10px;height:62px}
+.logo{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.logo img{height:52px;width:auto}
+.logo b{font-family:Marcellus,serif;font-weight:400;font-size:19px;letter-spacing:.5px;color:var(--oro);white-space:nowrap}
+.logo small{display:block;font-size:11px;letter-spacing:2.4px;color:#cfc4b4;text-transform:uppercase}
+.icono{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--oro)}
+.icono:hover{background:rgba(255,255,255,.08)}
+.icono svg{width:23px;height:23px}
+.globo{position:absolute;top:3px;right:1px;min-width:18px;height:18px;border-radius:9px;background:var(--oro);color:var(--negro);font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .2s}
+.globo.si{transform:scale(1)}
+.busca{padding:0 0 12px}
+.busca label{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 14px;height:42px}
+.busca svg{width:18px;height:18px;color:var(--gris);flex:none}
+.busca input{flex:1;border:0;outline:0;font:inherit;font-size:15px;background:none;color:var(--tinta);min-width:0}
+.busca .x{color:var(--gris);font-size:20px;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;max-width:1160px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid #3a342c;color:#e9e1d5;font-size:13.5px;white-space:nowrap}
+.chip.on{background:var(--oro);border-color:var(--oro);color:var(--negro);font-weight:600}
+
+/* portada */
+.hero{background:radial-gradient(120% 140% at 85% 0%,#2d261d 0%,var(--negro) 60%);color:#fff;padding:26px 0 30px;overflow:hidden}
+.hero .wrap{display:grid;gap:18px}
+.hero h1{font-family:Marcellus,serif;font-weight:400;font-size:31px;line-height:1.12;color:var(--oro)}
+.hero p{color:#ddd3c4;max-width:470px;font-size:15.5px}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px}
+.btn.oro{background:var(--oro);color:var(--negro)}
+.btn.borde{border:1px solid #5b5043;color:#f1e9dd}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.neg{background:var(--negro);color:#fff}
+.ventajas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.ventajas div{background:rgba(255,255,255,.06);border:1px solid rgba(235,202,154,.18);border-radius:12px;padding:10px 8px;font-size:12px;color:#e6dccd;text-align:center;line-height:1.25}
+.ventajas b{display:block;font-size:19px;margin-bottom:3px}
+.vidriera{display:none}
+
+/* secciones */
+section{padding:26px 0 6px}
+.tit{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tit h2{font-family:Marcellus,serif;font-weight:400;font-size:23px}
+.tit a,.tit button{color:var(--oro2);font-weight:600;font-size:14px;text-decoration:none}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{background:#fff;border-radius:var(--r);overflow:hidden;text-align:left;border:1px solid var(--linea);transition:transform .15s,box-shadow .15s}
+.cat:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(60,40,10,.1)}
+.cat .ft{aspect-ratio:1;background:#fff;display:grid;place-items:center;padding:8px}
+.cat .ft img{width:100%;height:100%;object-fit:contain}
+.cat .tx{padding:7px 9px 9px;border-top:1px solid var(--linea)}
+.cat .tx b{display:block;font-size:13px;font-weight:600;line-height:1.2}
+.cat .tx span{font-size:11.5px;color:var(--gris)}
+.fila{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
+.fila::-webkit-scrollbar{display:none}
+.fila .prod{flex:0 0 46%;scroll-snap-align:start}
+
+/* productos */
+.grilla{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.prod{background:#fff;border-radius:var(--r);border:1px solid var(--linea);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.prod .ft{aspect-ratio:1;display:grid;place-items:center;padding:10px;cursor:pointer;background:#fff}
+.prod .ft img{max-height:100%;object-fit:contain;transition:transform .25s}
+.prod:hover .ft img{transform:scale(1.04)}
+.prod .info{padding:9px 11px 11px;display:flex;flex-direction:column;gap:3px;flex:1;border-top:1px solid #f1ebe2}
+.prod h3{font-size:14px;font-weight:500;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;cursor:pointer}
+.precio{font-size:18px;font-weight:700;letter-spacing:-.2px}
+.stock{font-size:12px;color:var(--wa);font-weight:500}
+.stock.poco{color:var(--aviso)}
+.stock.no{color:var(--gris)}
+.sello{position:absolute;top:8px;left:8px;background:var(--negro);color:var(--oro);font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:6px;z-index:1}
+.agregar{width:100%;margin-top:6px;height:38px;border-radius:10px;background:var(--negro);color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.agregar:disabled{background:#ece6dc;color:var(--gris);cursor:default}
+.paso{margin-top:6px;height:38px;border-radius:10px;border:1.5px solid var(--negro);display:grid;grid-template-columns:38px 1fr 38px;align-items:center;text-align:center;font-weight:700}
+.paso button{height:100%;font-size:20px;font-weight:500}
+.barra-lista{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.barra-lista p{color:var(--gris);font-size:13.5px}
+.barra-lista select{font:inherit;font-size:14px;padding:7px 10px;border-radius:10px;border:1px solid var(--linea);background:#fff}
+.aviso-muestra{background:#fff8ea;border:1px dashed #d9b97f;border-radius:12px;padding:10px 12px;font-size:13px;color:#6c5428;margin:14px 0 4px}
+.vacio{text-align:center;padding:40px 10px;color:var(--gris)}
+.vacio b{display:block;font-size:17px;color:var(--tinta);margin-bottom:6px}
+
+/* cómo comprar */
+.pasos{display:grid;gap:10px}
+.pasos div{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--linea);border-radius:var(--r);padding:13px 14px}
+.pasos i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--negro);color:var(--oro);font-style:normal;font-weight:700;display:grid;place-items:center}
+.pasos b{display:block;font-weight:600}
+.pasos span{font-size:13.5px;color:var(--gris)}
+
+footer{background:var(--negro);color:#cfc4b4;margin-top:34px;padding:28px 0 100px;font-size:14px}
+footer .wrap{display:grid;gap:18px}
+footer img{height:84px}
+footer h4{color:var(--oro);font-family:Marcellus,serif;font-weight:400;font-size:17px;margin-bottom:6px}
+footer a{color:#efe6d8;text-decoration:none;display:block;padding:3px 0}
+footer .chico{font-size:12px;color:#8f8579;border-top:1px solid #2c2721;padding-top:14px}
+
+/* barra flotante del pedido */
+.flot{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--negro);color:#fff;border-radius:16px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:560px;margin:0 auto}
+.flot.si{transform:none}
+.flot div{flex:1;line-height:1.2}
+.flot small{color:#bdb2a2;font-size:12.5px}
+.flot b{display:block;font-size:17px;color:var(--oro)}
+
+/* hojas (ficha y pedido) */
+.velo{position:fixed;inset:0;background:rgba(16,14,12,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.velo.si{opacity:1;pointer-events:auto}
+.hoja{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--crema);border-radius:22px 22px 0 0;max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);overscroll-behavior:contain}
+.hoja.si{transform:none}
+.hoja .asa{width:44px;height:5px;border-radius:3px;background:#d6ccbd;margin:9px auto 0}
+.hoja .cerrar{position:absolute;top:10px;right:12px;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--linea);font-size:20px;z-index:2}
+.hoja .cuerpo{padding:14px 18px 22px}
+.galeria{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff;border-radius:16px;border:1px solid var(--linea)}
+.galeria::-webkit-scrollbar{display:none}
+.galeria img{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1;object-fit:contain;padding:14px}
+.puntos{display:flex;justify-content:center;gap:6px;margin:8px 0 2px}
+.puntos i{width:7px;height:7px;border-radius:50%;background:#d6ccbd}
+.puntos i.on{background:var(--negro)}
+.ficha h2{font-family:Marcellus,serif;font-weight:400;font-size:23px;line-height:1.15;margin:10px 0 4px}
+.ficha .precio{font-size:26px}
+.ficha .desc{margin:10px 0;color:#3d3730}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13.5px;color:var(--gris);margin-bottom:14px}
+.ficha dd{color:var(--tinta)}
+.ficha .acciones{display:grid;grid-template-columns:120px 1fr;gap:10px}
+.ficha .acciones .paso{margin:0;height:48px}
+.ficha .acciones .btn{border-radius:12px;height:48px}
+.ficha .consulta{margin-top:10px;width:100%;border-radius:12px}
+
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea)}
+.item img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--linea);padding:4px}
+.item b{font-weight:500;font-size:14px;line-height:1.25;display:block}
+.item small{color:var(--gris)}
+.item .paso{width:108px;height:34px;grid-template-columns:32px 1fr 32px;margin:0}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px;font-size:16px}
+.total b{font-size:24px}
+.campo{display:block;margin-top:12px;font-size:13.5px;font-weight:600}
+.campo input:not([type=radio]),.campo textarea{display:block;width:100%;margin-top:5px;font:inherit;font-weight:400;font-size:15px;border:1px solid var(--linea);background:#fff;border-radius:12px;padding:11px 12px;outline:0}
+.campo input:focus,.campo textarea:focus{border-color:var(--oro2)}
+.opciones{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.opciones label{border:1.5px solid var(--linea);background:#fff;border-radius:12px;padding:10px 12px;font-weight:500;font-size:14px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.opciones label:has(input:checked){border-color:var(--negro)}
+.opciones input{accent-color:var(--negro)}
+.enviar{width:100%;margin-top:16px;border-radius:14px;height:52px;font-size:16px}
+.nota{font-size:12.5px;color:var(--gris);margin-top:8px;text-align:center}
+.mensaje{background:#e7ddd0;border-radius:16px;padding:14px;margin-top:10px}
+.burbuja{background:#d9fdd3;border-radius:10px 10px 2px 10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;box-shadow:0 1px 1px rgba(0,0,0,.1);margin-left:24px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:70;opacity:0;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.si{opacity:1;transform:translate(-50%,0)}
+
+/* ---- variante CLARO: fondo claro, encabezado blanco ---- */
+body.claro{--crema:#fbf9f5}
+body.claro header{background:#fff;color:var(--tinta);box-shadow:0 1px 0 var(--linea)}
+body.claro .logo img{filter:brightness(.62) saturate(1.4)}
+body.claro .logo b{color:var(--tinta)} body.claro .logo small{color:var(--oro2)}
+body.claro .icono{color:var(--tinta)}
+body.claro .busca label{background:#f3eee6}
+body.claro .chip{border-color:var(--linea);color:var(--tinta);background:#fff}
+body.claro .chip.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+body.claro .hero{background:linear-gradient(180deg,#f3ece1,#fbf9f5);color:var(--tinta)}
+body.claro .hero h1{color:var(--tinta)} body.claro .hero p{color:#5a5148}
+body.claro .btn.oro{background:var(--tinta);color:#fff} body.claro .btn.borde{border-color:#cfc4b4;color:var(--tinta)}
+body.claro .ventajas div{background:#fff;border-color:var(--linea);color:#5a5148}
+body.claro .agregar{background:var(--oro2)}
+body.claro .sello{background:var(--oro);color:var(--negro)}
+body.claro footer{background:#efe8dc;color:#5a5148} body.claro footer a{color:var(--tinta)} body.claro footer h4{color:var(--oro2)} body.claro footer img{filter:brightness(.62) saturate(1.4)}
+body.claro .cat{border:0;background:none;text-align:center;box-shadow:none}
+body.claro .cat:hover{box-shadow:none}
+body.claro .cat .ft{border-radius:50%;border:1px solid var(--linea);background:#fff;padding:14px}
+body.claro .cat .tx{border:0;padding:7px 2px 0}
+body.claro .cinta{background:var(--tinta);color:#fff}
+/* ---- variante COLOR: bazar alegre, petróleo y naranja ---- */
+body.color{--negro:#16414f;--oro:#ffb35c;--oro2:#c25a1c;--crema:#fff8f1;--linea:#f0e2d3}
+body.color .serif,body.color .hero h1,body.color .tit h2,body.color .ficha h2,body.color footer h4{font-family:Outfit,sans-serif;font-weight:700;letter-spacing:-.4px}
+body.color .hero{background:linear-gradient(135deg,#16414f 0%,#1d6b73 100%)}
+body.color .hero h1{color:#fff} body.color .hero h1::after{content:'';display:block;width:56px;height:5px;border-radius:3px;background:var(--oro);margin-top:12px}
+body.color .agregar{background:#e8663d}
+body.color .cat{border:0;box-shadow:0 2px 0 var(--linea)}
+body.color .cat .tx{background:#16414f;color:#fff;border:0} body.color .cat .tx span{color:#ffd9ad}
+body.color .prod,body.color .cat{border-radius:20px}
+body.color .sello{background:#e8663d;color:#fff}
+body.color .logo b{font-family:Outfit,sans-serif;font-weight:700}
+@media (min-width:720px){
+ .hero{padding:44px 0 48px}
+ .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
+ .hero h1{font-size:44px}
+ .vidriera{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .vidriera div{background:#fff;border-radius:14px;aspect-ratio:1;display:grid;place-items:center;padding:12px}
+ .vidriera div:nth-child(2){transform:translateY(18px)}
+ .vidriera img{max-height:100%;object-fit:contain}
+ .cats{grid-template-columns:repeat(6,1fr)}
+ .grilla{grid-template-columns:repeat(4,1fr);gap:16px}
+ .fila .prod{flex:0 0 23%}
+ .pasos{grid-template-columns:repeat(3,1fr)}
+ footer .wrap{grid-template-columns:1fr 1fr 1fr}
+ .hoja{left:50%;right:auto;bottom:auto;top:50%;width:min(860px,94vw);border-radius:22px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:.25s}
+ .hoja.si{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+ .hoja .asa{display:none}
+ .ficha .cuerpo{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:26px}
+ .ficha h2{margin-top:0}
+ #hojaPedido{width:min(520px,94vw)}
+}
+@media (min-width:1000px){.grilla{grid-template-columns:repeat(5,1fr)}.fila .prod{flex:0 0 18.5%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="cinta">Muestra de prueba · no es la tienda oficial de Luz Bianca</div>
+
+<header>
+ <div class="wrap top">
+  <a class="logo" href="#" onclick="irInicio();return false" aria-label="Luz Bianca, inicio">
+   <img src="logo.png" alt="">
+   <span><b>Luz Bianca</b><small>Bazar y Electro</small></span>
+  </a>
+  <button class="icono" id="btnPedido" aria-label="Ver pedido">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+   <span class="globo" id="globo">0</span>
+  </button>
+ </div>
+ <div class="wrap busca">
+  <label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+   <input id="q" type="search" placeholder="Buscá termos, ollas, cargadores…" autocomplete="off" aria-label="Buscar productos">
+   <button class="x" id="borrarQ" aria-label="Borrar búsqueda">×</button></label>
+ </div>
+ <nav class="chips" id="chips" aria-label="Categorías"></nav>
+</header>
+
+<main id="inicio">
+ <div class="hero">
+  <div class="wrap">
+   <div>
+    <h1>Todo para tu casa, en un solo lugar</h1>
+    <p style="margin:10px 0 18px">Bazar, cocina, mates, electro, iluminación y regalos. Elegí tus productos, armá el pedido y mandalo por WhatsApp.</p>
+    <div class="ctas"><a class="btn oro" href="#categorias">Ver categorías</a><a class="btn borde" href="#novedades">Novedades</a></div>
+    <div class="ventajas" style="margin-top:18px">
+     <div><b>💬</b>Pedido por WhatsApp</div>
+     <div><b>📦</b>Stock al día</div>
+     <div><b>🏷️</b>Precios actualizados</div>
+    </div>
+   </div>
+   <div class="vidriera" id="vidriera"></div>
+  </div>
+ </div>
+
+ <div class="wrap">
+  <section id="categorias"><div class="tit"><h2>Categorías</h2></div><div class="cats" id="cats"></div></section>
+  <section id="novedades"><div class="tit"><h2>Novedades</h2><button onclick="verLista('Novedades')">Ver todas</button></div><div class="fila" id="filaNov"></div></section>
+  <section><div class="tit"><h2>Para el mate</h2><button onclick="verLista('Mates y termos')">Ver más</button></div><div class="fila" id="filaMate"></div></section>
+  <section><div class="tit"><h2>Para la cocina</h2><button onclick="verLista('Cocina')">Ver más</button></div><div class="fila" id="filaCocina"></div></section>
+  <section id="como"><div class="tit"><h2>Cómo comprar</h2></div>
+   <div class="pasos">
+    <div><i>1</i><p><b>Elegí tus productos</b><span>Buscalos por nombre o recorré las categorías. Ves el precio y si hay stock.</span></p></div>
+    <div><i>2</i><p><b>Armá tu pedido</b><span>Sumá las cantidades. El total se calcula solo.</span></p></div>
+    <div><i>3</i><p><b>Mandalo por WhatsApp</b><span>Te llega listo al chat del local para coordinar el pago y la entrega.</span></p></div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<main id="lista" class="wrap" hidden>
+ <section>
+  <div class="tit"><h2 id="listaTit"></h2><button onclick="irInicio()">← Inicio</button></div>
+  <div class="barra-lista"><p id="listaCant"></p>
+   <select id="orden" aria-label="Ordenar"><option value="rel">Destacados</option><option value="menor">Menor precio</option><option value="mayor">Mayor precio</option><option value="az">A → Z</option></select></div>
+  <div class="grilla" id="grilla"></div>
+  <p class="aviso-muestra" id="avisoMuestra" hidden></p>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div><img src="logo.png" alt="Luz Bianca, Bazar y Electro"></div>
+  <div><h4>Contacto</h4><a href="#" onclick="return demo()">💬 WhatsApp del local</a><a href="#" onclick="return demo()">📍 Dirección y horarios</a></div>
+  <div><h4>Seguinos</h4><a href="#" onclick="return demo()">Instagram</a><a href="#" onclick="return demo()">Facebook</a></div>
+  <a href="panel.html" style="color:var(--oro)">⚙️ Panel del local (muestra)</a>
+  <p class="chico">Precios en pesos argentinos, sujetos a cambio sin previo aviso. Fotos ilustrativas.</p>
+ </div>
+</footer>
+
+<div class="flot" id="flot"><div><small id="flotCant"></small><b id="flotTotal"></b></div><button class="btn oro" style="height:42px" onclick="abrirPedido()">Ver pedido</button></div>
+
+<div class="velo" id="velo" onclick="cerrarHojas()"></div>
+<div class="hoja ficha" id="hojaFicha" role="dialog" aria-modal="true" aria-label="Producto"><div class="asa"></div><button class="cerrar" onclick="cerrarHojas()" aria-label="Cerrar">×</button><div class="cuerpo" id="fichaCuerpo"></div></div>
+<div class="hoja" id="hojaPedido" role="dialog" aria-modal="true" aria-label="Tu pedido"><div class="asa"></div><button class="cerrar" onclick="cerrarHojas()" aria-label="Cerrar">×</button><div class="cuerpo" id="pedidoCuerpo"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATOS={"prods": [{"cod": "10824", "n": "Set de ollas Fary granito", "d": "Juego completo de ollas y sartén con antiadherente efecto granito y mangos soft touch. Tapas de vidrio con salida de vapor.", "s": 6, "p": 89000, "cat": "Cocina", "f": ["fotos/10824-0.jpg"], "nuevo": false}, {"cod": "10441", "n": "Cacerola 24 cm Fary Home", "d": "Cacerola antiadherente de 24 cm con tapa de vidrio. Ideal para guisos, salsas y pastas.", "s": 9, "p": 31200, "cat": "Cocina", "f": ["fotos/10441-0.jpg"], "nuevo": false}, {"cod": "10259", "n": "Especiero giratorio con 12 frascos", "d": "Base giratoria de acero con 12 frascos de vidrio. Ordena todos los condimentos en poco espacio.", "s": 2, "p": 29000, "cat": "Cocina", "f": ["fotos/10259-0.jpg", "fotos/10259-1.jpg", "fotos/10259-2.jpg"], "nuevo": false}, {"cod": "10591", "n": "Copas de vino labradas x 6", "d": "Set de 6 copas de vidrio con diseño labrado. Para la mesa de todos los días o para regalar.", "s": 12, "p": 22000, "cat": "Cocina", "f": ["fotos/10591-0.jpg"], "nuevo": false}, {"cod": "10755", "n": "Bowls de acero inoxidable x 3", "d": "Tres bowls de acero de 14, 16 y 18 cm, apilables. Para preparar, mezclar o servir.", "s": 8, "p": 19900, "cat": "Cocina", "f": ["fotos/10755-0.jpg"], "nuevo": false}, {"cod": "10820", "n": "Termo autocebante 2 en 1 · 750 ml", "d": "Termo y mate en uno: cebás directo sin pava. Varios colores.", "s": 15, "p": 23900, "cat": "Mates y termos", "f": ["fotos/10820-0.jpg"], "nuevo": false}, {"cod": "10825", "n": "Set termo 1,2 L + mate con bombilla", "d": "Termo de 1,2 litros con mate y bombilla de regalo. Varios colores.", "s": 10, "p": 28000, "cat": "Mates y termos", "f": ["fotos/10825-0.jpg"], "nuevo": false}, {"cod": "10891", "n": "Vaso Quencher diseño capibara", "d": "Vaso térmico con manija, tapa y sorbete, con el capibara de moda.", "s": 3, "p": 21200, "cat": "Mates y termos", "f": ["fotos/10891-0.jpg"], "nuevo": true}, {"cod": "10498", "n": "Mate imperial Marwal", "d": "Mate imperial con virola de acero y forrado. Un clásico para regalar.", "s": 7, "p": 16200, "cat": "Mates y termos", "f": ["fotos/10498-0.jpg"], "nuevo": false}, {"cod": "10894", "n": "Bolso matero", "d": "Bolso con compartimentos para termo, mate, yerbera y azucarera.", "s": 5, "p": 19000, "cat": "Mates y termos", "f": ["fotos/10894-0.jpg"], "nuevo": true}, {"cod": "10782", "n": "Licuadora 1,5 L Kanji Home", "d": "Licuadora con jarra de 1,5 litros. Para licuados, salsas y batidos.", "s": 4, "p": 63000, "cat": "Pequeños electro", "f": ["fotos/10782-0.jpg"], "nuevo": false}, {"cod": "10708", "n": "Horno eléctrico 40 L Kanji", "d": "Horno eléctrico de 40 litros con timer y control de temperatura. Una solución para cocinas chicas.", "s": 2, "p": 144000, "cat": "Pequeños electro", "f": ["fotos/10708-0.jpg"], "nuevo": false}, {"cod": "10763", "n": "Pava eléctrica de vidrio Kanji Home", "d": "Pava eléctrica con cuerpo de vidrio y luz interior. Corte automático al hervir.", "s": 6, "p": 31500, "cat": "Pequeños electro", "f": ["fotos/10763-0.jpg"], "nuevo": false}, {"cod": "10584", "n": "Picadora eléctrica Oryx", "d": "Picadora con bowl de vidrio y cuchillas de acero. Pica verduras, carne y frutos secos en segundos.", "s": 5, "p": 44900, "cat": "Pequeños electro", "f": ["fotos/10584-0.jpg", "fotos/10584-1.jpg", "fotos/10584-2.jpg"], "nuevo": false}, {"cod": "10135", "n": "Sandwichera antiadherente", "d": "Tostados parejos y sin que se peguen. Placas antiadherentes y luz de listo.", "s": 0, "p": 26900, "cat": "Pequeños electro", "f": ["fotos/10135-0.jpg"], "nuevo": false}, {"cod": "10354", "n": "Auriculares inalámbricos P47", "d": "Auriculares vincha con bluetooth. Plegables, en varios colores.", "s": 20, "p": 8800, "cat": "Tecnología y celulares", "f": ["fotos/10354-0.jpg"], "nuevo": false}, {"cod": "10030", "n": "Alargue hexagonal 4 enchufes + 4 USB", "d": "Zapatilla compacta con 4 tomas y 4 puertos USB para cargar el celular.", "s": 9, "p": 14000, "cat": "Tecnología y celulares", "f": ["fotos/10030-0.jpg"], "nuevo": false}, {"cod": "10850", "n": "Cargador portátil Lambo Tech 6800 mAh", "d": "Batería externa para llevar en la mochila: una carga completa para la mayoría de los celulares.", "s": 8, "p": 22100, "cat": "Tecnología y celulares", "f": ["fotos/10850-0.jpg"], "nuevo": false}, {"cod": "10726", "n": "Aro de luz LED con trípode", "d": "Aro de luz RGB con trípode y soporte para celular. Para videos, fotos y clases online.", "s": 4, "p": 19600, "cat": "Tecnología y celulares", "f": ["fotos/10726-0.jpg"], "nuevo": false}, {"cod": "10853", "n": "Cargador de auto Treqa 85 W", "d": "Cargador doble para el auto con carga rápida.", "s": 11, "p": 14350, "cat": "Tecnología y celulares", "f": ["fotos/10853-0.jpg"], "nuevo": false}, {"cod": "10105", "n": "Mopa centrífuga con balde y repuesto", "d": "Balde con escurridor centrífugo: limpiás sin tocar el trapo. Incluye 2 paños.", "s": 7, "p": 19900, "cat": "Hogar y limpieza", "f": ["fotos/10105-0.jpg"], "nuevo": false}, {"cod": "10028", "n": "Mopa plana con balde y repuesto", "d": "Mopa plana de microfibra con balde que lava y escurre. Ideal para pisos y cerámicos.", "s": 5, "p": 22000, "cat": "Hogar y limpieza", "f": ["fotos/10028-0.jpg", "fotos/10028-1.jpg"], "nuevo": false}, {"cod": "10786", "n": "Tendedero carrusel para ropa", "d": "Colgador con broches para medias y ropa chica. Se cuelga en cualquier barral.", "s": 14, "p": 8300, "cat": "Hogar y limpieza", "f": ["fotos/10786-0.jpg"], "nuevo": false}, {"cod": "10582", "n": "Organizador de baño 5 piezas", "d": "Estantes adhesivos de metal para el baño, sin agujerear.", "s": 3, "p": 28700, "cat": "Hogar y limpieza", "f": ["fotos/10582-0.jpg"], "nuevo": false}, {"cod": "10116", "n": "Limpia vidrios imantado", "d": "Limpiá los dos lados del vidrio a la vez. Ideal para ventanas altas.", "s": 6, "p": 11200, "cat": "Hogar y limpieza", "f": ["fotos/10116-0.jpg"], "nuevo": false}, {"cod": "10727", "n": "Lámpara proyector galaxia", "d": "Velador que proyecta estrellas en el techo. Colores surtidos.", "s": 9, "p": 11500, "cat": "Iluminación", "f": ["fotos/10727-0.jpg"], "nuevo": false}, {"cod": "10885", "n": "Lámpara capibara", "d": "Lámpara de mesa con forma de capibara. Para la mesa de luz o el escritorio.", "s": 10, "p": 9900, "cat": "Iluminación", "f": ["fotos/10885-0.jpg"], "nuevo": true}, {"cod": "10817", "n": "Guirnalda de luces solar LED", "d": "Guirnalda con panel solar: se carga de día y prende sola de noche. Para patio y balcón.", "s": 4, "p": 35000, "cat": "Iluminación", "f": ["fotos/10817-0.jpg"], "nuevo": false}, {"cod": "10670", "n": "Luz de emergencia 45 LED", "d": "Se enciende sola cuando se corta la luz. Recargable.", "s": 12, "p": 13500, "cat": "Iluminación", "f": ["fotos/10670-0.jpg", "fotos/10670-1.jpg"], "nuevo": false}, {"cod": "10149", "n": "Velador infantil luna y astronauta", "d": "Velador de luz cálida con un astronauta sobre la luna. Para la pieza de los chicos.", "s": 6, "p": 9300, "cat": "Iluminación", "f": ["fotos/10149-0.jpg"], "nuevo": false}, {"cod": "10373", "n": "Planchita de pelo 2 en 1", "d": "Alisa y ondula. Incluye guante térmico y bolsito.", "s": 5, "p": 34200, "cat": "Belleza", "f": ["fotos/10373-0.jpg"], "nuevo": false}, {"cod": "10737", "n": "Secador de pelo Kanji", "d": "Secador compacto y plegable, ideal para viajar.", "s": 7, "p": 17200, "cat": "Belleza", "f": ["fotos/10737-0.jpg"], "nuevo": false}, {"cod": "10687", "n": "Buclera triple Suono", "d": "Buclera de tres barriles para ondas marcadas en minutos.", "s": 3, "p": 31000, "cat": "Belleza", "f": ["fotos/10687-0.jpg"], "nuevo": false}, {"cod": "10808", "n": "Masajeador facial ultrasónico USB", "d": "Masajeador facial recargable por USB para la rutina de cuidado.", "s": 4, "p": 23000, "cat": "Belleza", "f": ["fotos/10808-0.jpg"], "nuevo": false}, {"cod": "10348", "n": "Neceser con compartimentos", "d": "Neceser amplio con divisiones para maquillaje y cosméticos.", "s": 8, "p": 10300, "cat": "Belleza", "f": ["fotos/10348-0.jpg"], "nuevo": false}, {"cod": "10696", "n": "Humidificador astronauta", "d": "Humidificador con luz en forma de astronauta. Admite esencias.", "s": 6, "p": 16800, "cat": "Deco y aromas", "f": ["fotos/10696-0.jpg"], "nuevo": false}, {"cod": "10666", "n": "Difusor Iluminarte 125 ml", "d": "Difusor de varillas para perfumar el ambiente. Varias fragancias.", "s": 18, "p": 5600, "cat": "Deco y aromas", "f": ["fotos/10666-0.jpg"], "nuevo": false}, {"cod": "10221", "n": "Sahumerios Aromanza tibetanos", "d": "Sahumerios tibetanos Aromanza. Varios aromas.", "s": 40, "p": 3100, "cat": "Deco y aromas", "f": ["fotos/10221-0.jpg"], "nuevo": false}, {"cod": "10903", "n": "Florero de vidrio gaseado", "d": "Florero de vidrio texturado gris humo. Queda bien con o sin flores.", "s": 3, "p": 17700, "cat": "Deco y aromas", "f": ["fotos/10903-0.jpg"], "nuevo": true}, {"cod": "10176", "n": "Reloj de pared 40 cm engranajes", "d": "Reloj de pared de 40 cm con engranajes y números romanos.", "s": 2, "p": 39000, "cat": "Deco y aromas", "f": ["fotos/10176-0.jpg"], "nuevo": false}, {"cod": "10657", "n": "Dron D9 Pro", "d": "Dron plegable con cámara y control remoto. Ideal para empezar.", "s": 3, "p": 33600, "cat": "Escolar y juguetes", "f": ["fotos/10657-0.jpg"], "nuevo": false}, {"cod": "10790", "n": "Guitarra eléctrica de juguete", "d": "Guitarra con luces y sonidos para los más chicos.", "s": 5, "p": 27500, "cat": "Escolar y juguetes", "f": ["fotos/10790-0.jpg"], "nuevo": false}, {"cod": "10932", "n": "Lanzador de autos con 2 autos", "d": "Pista lanzadora con dos autitos incluidos.", "s": 6, "p": 17000, "cat": "Escolar y juguetes", "f": ["fotos/10932-0.jpg"], "nuevo": true}, {"cod": "10599", "n": "Marcadores doble punta x 48", "d": "Set de 48 marcadores con punta fina y punta gruesa, en estuche.", "s": 9, "p": 24000, "cat": "Escolar y juguetes", "f": ["fotos/10599-0.jpg"], "nuevo": false}, {"cod": "10791", "n": "Pop it electrónico", "d": "El pop it con juego de luces y velocidad. Varios modelos.", "s": 0, "p": 9300, "cat": "Escolar y juguetes", "f": ["fotos/10791-0.jpg"], "nuevo": false}, {"cod": "10889", "n": "Taladro percutor a batería Omaha", "d": "Taladro percutor inalámbrico con batería y maletín.", "s": 3, "p": 59000, "cat": "Herramientas y auto", "f": ["fotos/10889-0.jpg"], "nuevo": true}, {"cod": "10677", "n": "Kit de llaves de tubo 82 piezas", "d": "Maletín con 82 piezas: tubos, llaves combinadas y criquet.", "s": 2, "p": 65000, "cat": "Herramientas y auto", "f": ["fotos/10677-0.jpg"], "nuevo": false}, {"cod": "10157", "n": "Compresor de aire digital", "d": "Inflador portátil con pantalla digital. Para autos, bicis y pelotas.", "s": 5, "p": 30900, "cat": "Herramientas y auto", "f": ["fotos/10157-0.jpg"], "nuevo": false}, {"cod": "10745", "n": "Set destornillador 23 piezas", "d": "Destornillador con 22 puntas intercambiables en estuche.", "s": 10, "p": 11200, "cat": "Herramientas y auto", "f": ["fotos/10745-0.jpg"], "nuevo": false}, {"cod": "10608", "n": "Tester digital", "d": "Multímetro digital para medir tensión, corriente y continuidad.", "s": 6, "p": 14400, "cat": "Herramientas y auto", "f": ["fotos/10608-0.jpg"], "nuevo": false}, {"cod": "10831", "n": "Pileta de lona 1000 litros Mor", "d": "Pileta de lona de 1000 litros, fácil de armar. Medidas en la foto.", "s": 4, "p": 59000, "cat": "Verano y aire libre", "f": ["fotos/10831-0.jpg"], "nuevo": false}, {"cod": "10629", "n": "Hamaca paraguaya 2 plazas", "d": "Hamaca de tela rayada para dos personas. Colores surtidos.", "s": 5, "p": 31900, "cat": "Verano y aire libre", "f": ["fotos/10629-0.jpg", "fotos/10629-1.jpg"], "nuevo": false}, {"cod": "10810", "n": "Ventilador 3 en 1 Kanji 18\"", "d": "Se usa de pie, de mesa o de pared. Paletas de 18 pulgadas.", "s": 6, "p": 49000, "cat": "Verano y aire libre", "f": ["fotos/10810-0.jpg"], "nuevo": false}, {"cod": "10768", "n": "Turbo 20\" Magiclick", "d": "Ventilador turbo de piso de 20 pulgadas, potente y silencioso.", "s": 2, "p": 46000, "cat": "Verano y aire libre", "f": ["fotos/10768-0.jpg"], "nuevo": false}, {"cod": "10797", "n": "Estaca solar LED", "d": "Luz solar para clavar en el jardín. Se prende sola al anochecer.", "s": 25, "p": 7200, "cat": "Verano y aire libre", "f": ["fotos/10797-0.jpg"], "nuevo": false}, {"cod": "10918", "n": "Bandolera de mujer celeste", "d": "Bandolera chica con correa regulable.", "s": 4, "p": 11200, "cat": "Bolsos y accesorios", "f": ["fotos/10918-0.jpg", "fotos/10918-1.jpg", "fotos/10918-2.jpg"], "nuevo": true}, {"cod": "10917", "n": "Bolso de mujer blanco", "d": "Bolso de mano con correa larga desmontable.", "s": 3, "p": 24000, "cat": "Bolsos y accesorios", "f": ["fotos/10917-0.jpg", "fotos/10917-1.jpg"], "nuevo": true}, {"cod": "10914", "n": "Billetera de mujer", "d": "Billetera con tarjeteros y monedero. Varios colores.", "s": 9, "p": 11800, "cat": "Bolsos y accesorios", "f": ["fotos/10914-0.jpg", "fotos/10914-1.jpg"], "nuevo": true}, {"cod": "10896", "n": "Mochila escolar unicornio", "d": "Mochila escolar con diseño de unicornio y arcoíris.", "s": 5, "p": 29900, "cat": "Bolsos y accesorios", "f": ["fotos/10896-0.jpg", "fotos/10896-1.jpg"], "nuevo": true}, {"cod": "10913", "n": "Cartera", "d": "Cartera de mano con varios compartimentos.", "s": 4, "p": 20000, "cat": "Bolsos y accesorios", "f": ["fotos/10913-0.jpg", "fotos/10913-1.jpg"], "nuevo": true}], "cats": [{"n": "Cocina", "i": "🍳", "total": 131, "foto": "fotos/10824-0.jpg"}, {"n": "Mates y termos", "i": "🧉", "total": 31, "foto": "fotos/10820-0.jpg"}, {"n": "Pequeños electro", "i": "🔌", "total": 25, "foto": "fotos/10782-0.jpg"}, {"n": "Hogar y limpieza", "i": "🧽", "total": 38, "foto": "fotos/10105-0.jpg"}, {"n": "Tecnología y celulares", "i": "🎧", "total": 86, "foto": "fotos/10354-0.jpg"}, {"n": "Iluminación", "i": "💡", "total": 25, "foto": "fotos/10727-0.jpg"}, {"n": "Belleza", "i": "💇", "total": 24, "foto": "fotos/10373-0.jpg"}, {"n": "Deco y aromas", "i": "🕯️", "total": 21, "foto": "fotos/10696-0.jpg"}, {"n": "Verano y aire libre", "i": "☀️", "total": 14, "foto": "fotos/10831-0.jpg"}, {"n": "Herramientas y auto", "i": "🛠️", "total": 35, "foto": "fotos/10889-0.jpg"}, {"n": "Escolar y juguetes", "i": "🧸", "total": 19, "foto": "fotos/10657-0.jpg"}, {"n": "Bolsos y accesorios", "i": "👜", "total": 11, "foto": "fotos/10918-0.jpg"}]};
+const WHATSAPP = ''; // número del local (con código de país, sin +). Vacío en la muestra.
+// cambios hechos desde el panel (panel.html) en este mismo navegador
+const CAM = location.hash.startsWith('#cap') ? {prod: {}, nuevos: []} : JSON.parse(localStorage.getItem('lb_panel') || '{"prod":{},"nuevos":[]}');
+const P = [...CAM.nuevos, ...DATOS.prods].map(p => ({...p, ...(CAM.prod[p.cod] || {})})).filter(p => !p.oculto);
+const C = DATOS.cats, porCod = Object.fromEntries(P.map(p => [p.cod, p]));
+addEventListener('storage', e => { if (e.key === 'lb_panel') location.reload(); });
+// variantes de estilo: ?estilo=claro | color
+const ESTILO = new URLSearchParams(location.search).get('estilo'); if (ESTILO) document.body.classList.add(ESTILO);
+let pedido = JSON.parse(localStorage.getItem('lb_pedido') || '{}');
+let vista = {cat: null, q: ''};
+const $ = s => document.querySelector(s);
+const plata = n => '$ ' + n.toLocaleString('es-AR');
+const sinAcento = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function stockTxt(p) {
+  if (p.s <= 0) return '<span class="stock no">Sin stock</span>';
+  if (p.s <= 3) return `<span class="stock poco">¡Quedan ${p.s}!</span>`;
+  return '<span class="stock">En stock</span>';
+}
+function boton(p) {
+  const c = pedido[p.cod] || 0;
+  if (p.s <= 0) return `<button class="agregar" disabled>Sin stock</button>`;
+  if (!c) return `<button class="agregar" onclick="sumar('${p.cod}',1)">Agregar</button>`;
+  return `<div class="paso"><button onclick="sumar('${p.cod}',-1)" aria-label="Quitar uno">−</button><span>${c}</span><button onclick="sumar('${p.cod}',1)" aria-label="Agregar uno">+</button></div>`;
+}
+function tarjeta(p) {
+  return `<article class="prod" data-cod="${p.cod}">${p.nuevo ? '<span class="sello">Nuevo</span>' : ''}
+    <div class="ft" onclick="ficha('${p.cod}')"><img src="${p.f[0]}" alt="${esc(p.n)}" loading="lazy"></div>
+    <div class="info"><h3 onclick="ficha('${p.cod}')">${esc(p.n)}</h3><span class="precio">${plata(p.p)}</span>${stockTxt(p)}<div class="btnz">${boton(p)}</div></div></article>`;
+}
+function refrescarBotones() {
+  document.querySelectorAll('.prod').forEach(el => { el.querySelector('.btnz').innerHTML = boton(porCod[el.dataset.cod]); });
+  const f = $('#hojaFicha.si [data-acc]'); if (f) f.innerHTML = accionesFicha(porCod[f.dataset.acc]);
+}
+
+function sumar(cod, d) {
+  const p = porCod[cod], c = Math.max(0, Math.min(p.s, (pedido[cod] || 0) + d));
+  if ((pedido[cod] || 0) + d > p.s) toast(`Hay ${p.s} en stock`);
+  if (c) pedido[cod] = c; else delete pedido[cod];
+  if (d > 0 && c && (pedido[cod] === 1)) toast('Agregado al pedido ✓');
+  localStorage.setItem('lb_pedido', JSON.stringify(pedido));
+  refrescarBotones(); barra();
+  if ($('#hojaPedido').classList.contains('si')) dibujarPedido();
+}
+function totales() {
+  let u = 0, t = 0; for (const [c, n] of Object.entries(pedido)) { u += n; t += n * porCod[c].p; } return {u, t};
+}
+function barra() {
+  const {u, t} = totales();
+  $('#globo').textContent = u; $('#globo').classList.toggle('si', u > 0);
+  $('#flot').classList.toggle('si', u > 0);
+  $('#flotCant').textContent = `Tu pedido · ${u} ${u === 1 ? 'producto' : 'productos'}`; $('#flotTotal').textContent = plata(t);
+}
+
+/* inicio */
+function armarInicio() {
+  $('#chips').innerHTML = `<button class="chip on" data-c="">Todo</button><button class="chip" data-c="Novedades">✨ Novedades</button>` +
+    C.map(c => `<button class="chip" data-c="${c.n}">${c.i} ${c.n}</button>`).join('');
+  $('#chips').onclick = e => { const b = e.target.closest('.chip'); if (!b) return; b.dataset.c ? verLista(b.dataset.c) : irInicio(); };
+  $('#cats').innerHTML = C.map(c => `<button class="cat" onclick="verLista('${c.n}')"><div class="ft"><img src="${c.foto}" alt="" loading="lazy"></div><div class="tx"><b>${c.n}</b><span>${c.total} productos</span></div></button>`).join('');
+  $('#filaNov').innerHTML = P.filter(p => p.nuevo).map(tarjeta).join('');
+  $('#filaMate').innerHTML = P.filter(p => p.cat === 'Mates y termos').map(tarjeta).join('');
+  $('#filaCocina').innerHTML = P.filter(p => p.cat === 'Cocina' || p.cat === 'Pequeños electro').slice(0, 8).map(tarjeta).join('');
+  $('#vidriera').innerHTML = ['10825', '10824', '10727'].map(c => `<div><img src="${porCod[c].f[0]}" alt=""></div>`).join('');
+}
+function marcarChip(c) {
+  document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', (b.dataset.c || null) === (c || null)));
+  const on = $('.chip.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'});
+}
+function irInicio() {
+  vista = {cat: null, q: ''}; $('#q').value = ''; $('#borrarQ').style.display = 'none';
+  $('#inicio').hidden = false; $('#lista').hidden = true; marcarChip(null); scrollTo({top: 0});
+}
+function verLista(cat) { vista = {cat, q: ''}; $('#q').value = ''; $('#borrarQ').style.display = 'none'; dibujarLista(); scrollTo({top: 0}); }
+
+function dibujarLista() {
+  const {cat, q} = vista;
+  let l = P;
+  if (q) { const w = sinAcento(q).split(/\s+/).filter(Boolean); l = P.filter(p => { const t = sinAcento(p.n + ' ' + p.d + ' ' + p.cat); return w.every(x => t.includes(x)); }); }
+  else if (cat === 'Novedades') l = P.filter(p => p.nuevo);
+  else if (cat) l = P.filter(p => p.cat === cat);
+  const o = $('#orden').value;
+  l = [...l].sort((a, b) => o === 'menor' ? a.p - b.p : o === 'mayor' ? b.p - a.p : o === 'az' ? a.n.localeCompare(b.n) : (b.s > 0) - (a.s > 0));
+  const c = C.find(x => x.n === cat);
+  $('#listaTit').textContent = q ? `Resultados para “${q}”` : cat ? (c ? c.i + ' ' : '✨ ') + cat : 'Todos los productos';
+  $('#listaCant').textContent = `${l.length} ${l.length === 1 ? 'producto' : 'productos'}`;
+  $('#grilla').innerHTML = l.length ? l.map(tarjeta).join('') : `<div class="vacio" style="grid-column:1/-1"><b>No encontramos “${esc(q)}”</b>Probá con otra palabra o escribinos por WhatsApp y te decimos si lo tenemos.</div>`;
+  const av = $('#avisoMuestra');
+  av.hidden = !(c && c.total > l.length && !q);
+  if (c) av.textContent = `En la muestra hay ${l.length} de los ${c.total} productos de esta categoría. En la web final aparecen todos.`;
+  $('#inicio').hidden = true; $('#lista').hidden = false; marcarChip(q ? null : cat);
+}
+let tq;
+$('#q').addEventListener('input', e => {
+  clearTimeout(tq); const v = e.target.value.trim(); $('#borrarQ').style.display = v ? 'block' : 'none';
+  tq = setTimeout(() => { if (!v) return irInicio(); vista = {cat: null, q: v}; dibujarLista(); }, 180);
+});
+$('#borrarQ').onclick = e => { e.preventDefault(); irInicio(); $('#q').focus(); };
+$('#orden').onchange = dibujarLista;
+
+/* ficha */
+function accionesFicha(p) {
+  const c = pedido[p.cod] || 0;
+  if (p.s <= 0) return `<button class="btn neg" style="grid-column:1/-1" disabled>Sin stock por ahora</button>`;
+  if (!c) return `<button class="btn neg" style="grid-column:1/-1" onclick="sumar('${p.cod}',1)">Agregar al pedido</button>`;
+  return `<div class="paso"><button onclick="sumar('${p.cod}',-1)" aria-label="Quitar uno">−</button><span>${c}</span><button onclick="sumar('${p.cod}',1)" aria-label="Agregar uno">+</button></div>
+    <button class="btn oro" onclick="abrirPedido()">Ver pedido →</button>`;
+}
+function ficha(cod) {
+  const p = porCod[cod];
+  $('#fichaCuerpo').innerHTML = `<div><div class="galeria" id="gal">${p.f.map(f => `<img src="${f}" alt="${esc(p.n)}">`).join('')}</div>
+    ${p.f.length > 1 ? `<div class="puntos">${p.f.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : ''}</div>
+    <div>${p.nuevo ? '<span class="sello" style="position:static;display:inline-block">Nuevo</span>' : ''}
+    <h2>${esc(p.n)}</h2><div class="precio">${plata(p.p)}</div>${stockTxt(p)}
+    <p class="desc">${esc(p.d)}</p>
+    <dl><dt>Categoría</dt><dd>${p.cat}</dd><dt>Código</dt><dd>${p.cod}</dd></dl>
+    <div class="acciones" data-acc="${p.cod}">${accionesFicha(p)}</div>
+    <button class="btn wa consulta" onclick="consultar('${p.cod}')">💬 Consultar por WhatsApp</button></div>`;
+  const g = $('#gal');
+  g.onscroll = () => { const i = Math.round(g.scrollLeft / g.clientWidth); document.querySelectorAll('.puntos i').forEach((d, k) => d.classList.toggle('on', k === i)); };
+  abrir('#hojaFicha');
+}
+
+/* pedido */
+function dibujarPedido() {
+  const items = Object.entries(pedido), {u, t} = totales();
+  if (!items.length) { $('#pedidoCuerpo').innerHTML = `<h2 class="serif" style="font-size:24px">Tu pedido</h2><div class="vacio"><b>Todavía no agregaste productos</b>Recorré las categorías y tocá “Agregar”.</div><button class="btn neg enviar" onclick="cerrarHojas()">Ver productos</button>`; return; }
+  const datos = JSON.parse(localStorage.getItem('lb_datos') || '{}');
+  $('#pedidoCuerpo').innerHTML = `<h2 class="serif" style="font-size:24px">Tu pedido</h2>
+    ${items.map(([c, n]) => { const p = porCod[c]; return `<div class="item"><img src="${p.f[0]}" alt=""><div><b>${esc(p.n)}</b><small>${plata(p.p)} c/u</small></div>
+      <div class="paso"><button onclick="sumar('${c}',-1)" aria-label="Quitar uno">−</button><span>${n}</span><button onclick="sumar('${c}',1)" aria-label="Agregar uno">+</button></div></div>`; }).join('')}
+    <div class="total"><span>${u} ${u === 1 ? 'producto' : 'productos'}</span><b>${plata(t)}</b></div>
+    <label class="campo">Tu nombre<input id="nombre" value="${esc(datos.nombre || '')}" placeholder="Ej: Laura" autocomplete="name"></label>
+    <div class="campo">¿Cómo lo querés recibir?<div class="opciones">
+      <label><input type="radio" name="entrega" value="Retiro en el local" ${datos.entrega !== 'Envío a domicilio' ? 'checked' : ''}> Retiro en el local</label>
+      <label><input type="radio" name="entrega" value="Envío a domicilio" ${datos.entrega === 'Envío a domicilio' ? 'checked' : ''}> Envío a domicilio</label></div></div>
+    <label class="campo">Comentario (opcional)<textarea id="coment" rows="2" placeholder="Ej: el termo en color negro">${esc(datos.coment || '')}</textarea></label>
+    <button class="btn wa enviar" onclick="enviar()">💬 Enviar pedido por WhatsApp</button>
+    <p class="nota">El local confirma stock, forma de pago y entrega por el chat.</p>`;
+}
+function abrirPedido() { dibujarPedido(); abrir('#hojaPedido'); }
+function mensajePedido() {
+  const nombre = $('#nombre').value.trim(), entrega = document.querySelector('[name=entrega]:checked').value, coment = $('#coment').value.trim();
+  localStorage.setItem('lb_datos', JSON.stringify({nombre, entrega, coment}));
+  const {t} = totales();
+  return `¡Hola Luz Bianca! 👋 Quiero hacer este pedido:\n\n` +
+    Object.entries(pedido).map(([c, n]) => `• ${n} × ${porCod[c].n} (cód. ${c}) — ${plata(n * porCod[c].p)}`).join('\n') +
+    `\n\n*Total: ${plata(t)}*\n${entrega}${nombre ? `\nNombre: ${nombre}` : ''}${coment ? `\nComentario: ${coment}` : ''}`;
+}
+function enviar() {
+  const m = mensajePedido();
+  $('#pedidoCuerpo').innerHTML = `<h2 class="serif" style="font-size:24px">Así le llega al local</h2>
+    <p style="color:var(--gris);font-size:14px;margin-top:4px">En la web final este botón abre el WhatsApp de Luz Bianca con el mensaje ya escrito. El cliente solo toca “Enviar”.</p>
+    <div class="mensaje"><div class="burbuja">${esc(m).replace(/\*(.+?)\*/g, '<b>$1</b>')}</div></div>
+    <button class="btn wa enviar" onclick="abrirWA(mensajePedidoGuardado)">Probar en mi WhatsApp</button>
+    <button class="btn borde enviar" style="color:var(--tinta);margin-top:8px" onclick="dibujarPedido()">← Volver al pedido</button>`;
+  window.mensajePedidoGuardado = m;
+}
+function consultar(cod) { const p = porCod[cod]; abrirWA(`¡Hola Luz Bianca! Quería consultar por: ${p.n} (cód. ${cod}) — ${plata(p.p)}`); }
+function abrirWA(texto) { open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank'); }
+
+/* hojas y avisos */
+function abrir(s) { document.querySelectorAll('.hoja.si').forEach(h => h.classList.remove('si')); $(s).classList.add('si'); $('#velo').classList.add('si'); document.body.style.overflow = 'hidden'; }
+function cerrarHojas() { document.querySelectorAll('.hoja.si').forEach(h => h.classList.remove('si')); $('#velo').classList.remove('si'); document.body.style.overflow = ''; }
+addEventListener('keydown', e => { if (e.key === 'Escape') cerrarHojas(); });
+$('#btnPedido').onclick = abrirPedido;
+let tt; function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('si'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('si'), 1600); }
+function demo() { toast('En la web final va el dato real del local'); return false; }
+
+armarInicio(); barra();
+// atajos para capturas: #cap=lista:Cocina | ficha:10259 | pedido | mensaje
+(function () {
+  const m = location.hash.match(/^#cap=(\w+):?(.*)$/); if (!m) return;
+  const [, que, arg] = m; pedido = {}; barra();
+  const llenar = () => { sumar('10825', 1); sumar('10441', 1); sumar('10441', 1); sumar('10727', 1); };
+  if (que === 'lista') verLista(decodeURIComponent(arg));
+  if (que === 'ficha') { llenar(); ficha(arg); }
+  if (que === 'pedido') { llenar(); abrirPedido(); }
+  if (que === 'mensaje') { llenar(); abrirPedido(); $('#nombre').value = 'Laura'; enviar(); }
+  document.querySelectorAll('img').forEach(i => i.loading = 'eager');
+  $('#toast').style.display = 'none';
+})();
+</script>
+</body>
+</html>
