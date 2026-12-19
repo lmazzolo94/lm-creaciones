@@ -38,9 +38,9 @@ header{position:sticky;top:0;z-index:30;background:var(--negro);color:#fff;box-s
 .busca svg{width:18px;height:18px;color:var(--gris);flex:none}
 .busca input{flex:1;border:0;outline:0;font:inherit;font-size:15px;background:none;color:var(--tinta);min-width:0}
 .busca .x{color:var(--gris);font-size:20px;display:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;max-width:1160px;margin:0 auto}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid #3a342c;color:#e9e1d5;font-size:13.5px;white-space:nowrap}
+.chipsbar{background:var(--negro)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:2px 16px 14px;max-width:1160px;margin:0 auto}
+.chip{display:flex;align-items:center;justify-content:center;text-align:center;padding:7px 6px;border-radius:12px;border:1px solid #3a342c;color:#e9e1d5;font-size:12.5px;line-height:1.2;min-height:38px}
 .chip.on{background:var(--oro);border-color:var(--oro);color:var(--negro);font-weight:600}
 
 /* portada */
@@ -169,6 +169,7 @@ footer .chico{font-size:12px;color:#8f8579;border-top:1px solid #2c2721;padding-
 /* ---- variante CLARO: fondo claro, encabezado blanco ---- */
 body.claro{--crema:#fbf9f5}
 body.claro header{background:#fff;color:var(--tinta);box-shadow:0 1px 0 var(--linea)}
+body.claro .chipsbar{background:#fff;border-bottom:1px solid var(--linea)}
 body.claro .logo img{filter:brightness(.62) saturate(1.4)}
 body.claro .logo b{color:var(--tinta)} body.claro .logo small{color:var(--oro2)}
 body.claro .icono{color:var(--tinta)}
@@ -199,6 +200,8 @@ body.color .prod,body.color .cat{border-radius:20px}
 body.color .sello{background:#e8663d;color:#fff}
 body.color .logo b{font-family:Outfit,sans-serif;font-weight:700}
 @media (min-width:720px){
+ .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+ .chip{padding:7px 13px;border-radius:999px;font-size:13.5px;white-space:nowrap;min-height:0}
  .hero{padding:44px 0 48px}
  .hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center}
  .hero h1{font-size:44px}
@@ -241,8 +244,8 @@ body.color .logo b{font-family:Outfit,sans-serif;font-weight:700}
    <input id="q" type="search" placeholder="Buscá termos, ollas, cargadores…" autocomplete="off" aria-label="Buscar productos">
    <button class="x" id="borrarQ" aria-label="Borrar búsqueda">×</button></label>
  </div>
- <nav class="chips" id="chips" aria-label="Categorías"></nav>
-</header>
+ </header>
+<div class="chipsbar"><nav class="chips" id="chips" aria-label="Categorías"></nav></div>
 
 <main id="inicio">
  <div class="hero">
@@ -373,7 +376,7 @@ function armarInicio() {
 }
 function marcarChip(c) {
   document.querySelectorAll('.chip').forEach(b => b.classList.toggle('on', (b.dataset.c || null) === (c || null)));
-  const on = $('.chip.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'});
+
 }
 function irInicio() {
   vista = {cat: null, q: ''}; $('#q').value = ''; $('#borrarQ').style.display = 'none';
